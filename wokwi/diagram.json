@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "author": "Lab Microservices",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "available", "top": -53, "left": 170, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "empty", "top": -14, "left": 170, "attrs": { "color": "red" } },
+    { "type": "wokwi-pushbutton", "id": "checkout", "top": 90, "left": 155, "attrs": { "color": "green", "label": "PINJAM" } },
+    { "type": "wokwi-pushbutton", "id": "checkin", "top": 145, "left": 155, "attrs": { "color": "yellow", "label": "KEMBALI" } }
+  ],
+  "connections": [
+    [ "esp:2", "available:A", "green", [ "v0" ] ], [ "available:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "esp:15", "empty:A", "red", [ "v0" ] ], [ "empty:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "esp:4", "checkout:1.l", "green", [ "v0" ] ], [ "checkout:2.l", "esp:GND.1", "black", [ "v0" ] ],
+    [ "esp:5", "checkin:1.l", "yellow", [ "v0" ] ], [ "checkin:2.l", "esp:GND.1", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

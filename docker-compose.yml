@@ -1,0 +1,29 @@
+services:
+  inventory-service:
+    build: ./inventory-service
+    ports:
+      - "8001:8001"
+    environment:
+      MQTT_HOST: ${MQTT_HOST:-test.mosquitto.org}
+      MQTT_PORT: ${MQTT_PORT:-1883}
+    volumes:
+      - inventory-data:/data
+
+  loans-service:
+    build: ./loans-service
+    ports:
+      - "8002:8002"
+    environment:
+      INVENTORY_URL: http://inventory-service:8001
+      MQTT_HOST: ${MQTT_HOST:-test.mosquitto.org}
+      MQTT_PORT: ${MQTT_PORT:-1883}
+      FINE_PER_DAY: ${FINE_PER_DAY:-5000}
+      DEFAULT_LOAN_HOURS: ${DEFAULT_LOAN_HOURS:-24}
+    volumes:
+      - loans-data:/data
+    depends_on:
+      - inventory-service
+
+volumes:
+  inventory-data:
+  loans-data:

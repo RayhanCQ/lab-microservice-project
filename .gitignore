@@ -6,5 +6,5 @@
 __pycache__/
 *.py[cod]
 ~$*.docx
-report.*
-report/
+report_assets/
+report_render/
